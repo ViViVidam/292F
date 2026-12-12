@@ -1,0 +1,51 @@
+diff --git a/src/tevatron/retriever/arguments.py b/src/tevatron/retriever/arguments.py
+index 41eda0a..ccae5ed 100644
+--- a/src/tevatron/retriever/arguments.py
++++ b/src/tevatron/retriever/arguments.py
+@@ -30,6 +30,15 @@ class ModelArguments:
+     cache_dir: Optional[str] = field(
+         default=None, metadata={"help": "Where do you want to store the pretrained models downloaded from s3"}
+     )
++    freeze_encoder: Optional[bool] = field(
++        default=False, metadata={"help": "Freeze encoder"}
++    )
++    out_dim: Optional[int] = field(
++        default=768, metadata={"help": "output dimension"}
++    )
++    downscaler_path: Optional[str] = field(
++        default=None, metadata={"help": "initialize the downscaler from this dir (LlamaScaler checkpoint or train_downscale_emb.py output)"}
++    )
+ 
+     pooling: str = field(
+         default='cls',
+@@ -46,6 +55,15 @@ class ModelArguments:
+     )
+ 
+     # for lora
++    no_doc_lora: bool = field(default=False,
++        metadata={"help":"don't use lora to train doc model, also effected in single model scenario"}
++    )
++
++    no_query_lora: bool = field(default=False,
++        metadata={"help": "don't use lora to train query model, will be ignored in single model scenario"}
++    )
++
++    # this is not actually used
+     lora: bool = field(default=False,
+         metadata={"help": "do parameter-efficient fine-tuning with lora"}
+     )
+@@ -93,6 +111,14 @@ class ModelArguments:
+ 
+ @dataclass
+ class DataArguments:
++    use_custom_load: bool = field(
++        default=False, metadata={"help": "loading via custom or load_dataset"}
++    )
++
++    load_method: str = field(
++        default=None, metadata={"help": "if custom load, what method"}
++    )
++
+     dataset_name: str = field(
+         default='json', metadata={"help": "huggingface dataset name"}
+     )
